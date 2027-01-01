@@ -3,13 +3,7 @@
 import React, { useEffect, useState } from "react";
 import { siteConfig } from "@/lib/data";
 import { ArrowUp, Clock } from "lucide-react";
-import {
-  GithubIcon,
-  LinkedinIcon,
-  DiscordIcon,
-  TwitterIcon,
-  FacebookIcon,
-} from "./Icons";
+import { GithubIcon, LinkedinIcon, DiscordIcon, TwitterIcon } from "./Icons";
 
 export default function Footer() {
   const [timeString, setTimeString] = useState("");
@@ -19,16 +13,16 @@ export default function Footer() {
       const now = new Date();
       setTimeString(
         now.toLocaleTimeString("en-US", {
+          timeZone: "Asia/Dhaka",
           hour: "2-digit",
           minute: "2-digit",
-          second: "2-digit",
           hour12: true,
         })
       );
     };
 
     updateTime();
-    const interval = setInterval(updateTime, 1000);
+    const interval = setInterval(updateTime, 15000);
     return () => clearInterval(interval);
   }, []);
 
@@ -37,56 +31,43 @@ export default function Footer() {
   };
 
   const socialLinks = [
-    { label: "GITHUB", href: siteConfig.socials.github, icon: GithubIcon },
-    { label: "LINKEDIN", href: siteConfig.socials.linkedin, icon: LinkedinIcon },
-    { label: "DISCORD", href: siteConfig.socials.discord, icon: DiscordIcon },
-    { label: "TWITTER", href: siteConfig.socials.twitter, icon: TwitterIcon },
-    { label: "FACEBOOK", href: siteConfig.socials.facebook, icon: FacebookIcon },
+    { label: "GitHub", href: siteConfig.socials.github, icon: GithubIcon },
+    { label: "LinkedIn", href: siteConfig.socials.linkedin, icon: LinkedinIcon },
+    { label: "Discord", href: siteConfig.socials.discord, icon: DiscordIcon },
+    { label: "Twitter", href: siteConfig.socials.twitter, icon: TwitterIcon },
   ];
 
   return (
-    <footer className="relative border-t border-white/[0.08] bg-[#050609] pt-16 pb-12 overflow-hidden">
-      <div className="mx-auto max-w-7xl px-6 lg:px-12">
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-10 items-start pb-12 border-b border-white/[0.06]">
-          {/* Col 1: Brand & Monogram */}
-          <div className="md:col-span-5 flex flex-col space-y-3">
-            <div className="flex items-center gap-3">
-              <div className="flex h-9 w-9 items-center justify-center rounded-lg border border-white/15 bg-white/[0.04]">
-                <span className="font-editorial text-base font-bold text-white">
-                  {siteConfig.monogram}
-                </span>
-              </div>
-              <span className="font-editorial text-lg font-bold tracking-tight text-white">
-                {siteConfig.name}
-              </span>
-            </div>
-            <p className="font-sans text-xs text-[#7e859b] max-w-sm leading-relaxed">
-              Engineering enterprise multi-tenant SaaS ERP platforms, double-entry accounting engines,
-              Web3 fintech wallets, and autonomous AI systems.
+    <footer className="border-t border-[#1C1C1A]/12 bg-[#F2F0E8]/70 pt-14 pb-10">
+      <div className="mx-auto max-w-6xl px-6 lg:px-10">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-8 pb-10 border-b border-[#1C1C1A]/10">
+          {/* Identity */}
+          <div className="md:col-span-5 space-y-2.5">
+            <div className="font-editorial text-xl text-[#1C1C1A]">{siteConfig.name}</div>
+            <p className="text-xs leading-relaxed text-[#4E4C47] max-w-sm">
+              Full-Stack Software Engineer building multi-tenant SaaS ERPs, EdTech platforms, and
+              applied AI products.
             </p>
           </div>
 
-          {/* Col 2: Live Local Time & Location */}
-          <div className="md:col-span-3 flex flex-col space-y-2 font-technical">
-            <span className="text-[10px] uppercase tracking-widest text-[#5e6477]">
-              LOCAL TIME // CHATTOGRAM (GMT+6)
-            </span>
-            <div className="flex items-center gap-2 text-sm font-semibold text-white">
-              <Clock className="h-3.5 w-3.5 text-[#994ff5]" />
-              <span>{timeString || "00:00:00 AM"}</span>
-              <span className="text-[10px] text-[#798096] font-normal">BST</span>
+          {/* Local Time */}
+          <div className="md:col-span-3 space-y-1.5 font-technical">
+            <div className="text-[11px] uppercase tracking-wider text-[#6B6860]">
+              Chattogram · {siteConfig.timezone}
             </div>
-            <span className="text-xs text-[#7e859b]">
-              Available for Global Remote &amp; Strategic Engineering Contracts
-            </span>
+            <div className="flex items-center gap-2 text-xs font-medium text-[#1C1C1A]">
+              <Clock className="h-3.5 w-3.5 text-[#2B4C7E]" aria-hidden="true" />
+              <span>{timeString || "--:--"} BST</span>
+            </div>
+            <div className="text-[11px] text-[#6B6860]">Remote Worldwide · Async-friendly</div>
           </div>
 
-          {/* Col 3: Social Profile Links */}
-          <div className="md:col-span-4 flex flex-col space-y-3">
-            <span className="font-technical text-[10px] uppercase tracking-widest text-[#5e6477]">
-              CONNECT &amp; CODE
-            </span>
-            <div className="flex flex-wrap gap-2.5">
+          {/* Socials */}
+          <div className="md:col-span-4 space-y-2.5">
+            <div className="font-technical text-[11px] uppercase tracking-wider text-[#6B6860]">
+              Profiles
+            </div>
+            <div className="flex flex-wrap gap-2">
               {socialLinks.map((social) => {
                 const Icon = social.icon;
                 return (
@@ -95,9 +76,9 @@ export default function Footer() {
                     href={social.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="group inline-flex items-center gap-2 rounded-lg border border-white/10 bg-white/[0.03] px-3 py-2 font-technical text-xs text-[#989fb5] transition-all duration-300 hover:border-white/25 hover:bg-white/[0.08] hover:text-white"
+                    className="inline-flex items-center gap-1.5 rounded-md border border-[#1C1C1A]/12 bg-[#F9F8F4] px-3 py-1.5 font-technical text-xs text-[#4E4C47] transition-colors hover:border-[#2B4C7E] hover:text-[#2B4C7E]"
                   >
-                    <Icon className="h-3.5 w-3.5 transition-transform duration-300 group-hover:scale-110" />
+                    <Icon className="h-3.5 w-3.5" />
                     <span>{social.label}</span>
                   </a>
                 );
@@ -106,20 +87,16 @@ export default function Footer() {
           </div>
         </div>
 
-        {/* Bottom Bar */}
-        <div className="mt-8 flex flex-col sm:flex-row items-center justify-between gap-4 font-technical text-xs text-[#63697d]">
-          <div>
-            © {new Date().getFullYear()} {siteConfig.name}. Designed &amp; Engineered with Precision.
-          </div>
-
+        {/* Bottom Copyright & Top Button */}
+        <div className="mt-6 flex flex-col sm:flex-row items-center justify-between gap-4 font-technical text-xs text-[#6B6860]">
+          <div>© {new Date().getFullYear()} {siteConfig.name}. All rights reserved.</div>
           <button
+            type="button"
             onClick={scrollToTop}
-            className="group flex items-center gap-2 text-[#8b91a7] hover:text-white transition-colors"
+            className="inline-flex items-center gap-1.5 text-[#4E4C47] hover:text-[#2B4C7E] transition-colors cursor-pointer"
           >
-            <span className="text-[11px] uppercase tracking-widest">BACK TO TOP</span>
-            <div className="flex h-7 w-7 items-center justify-center rounded-full border border-white/10 bg-white/[0.03] group-hover:border-white/30">
-              <ArrowUp className="h-3.5 w-3.5 transition-transform duration-300 group-hover:-translate-y-0.5" />
-            </div>
+            <span>Back to top</span>
+            <ArrowUp className="h-3.5 w-3.5" aria-hidden="true" />
           </button>
         </div>
       </div>

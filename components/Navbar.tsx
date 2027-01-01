@@ -2,8 +2,15 @@
 
 import React, { useState, useEffect } from "react";
 import { siteConfig } from "@/lib/data";
-import { ArrowUpRight, Menu, X, FileDown } from "lucide-react";
-import { motion, AnimatePresence } from "framer-motion";
+import { ArrowUpRight, Menu, X } from "lucide-react";
+
+const navLinks = [
+  { label: "Works", href: "#works" },
+  { label: "Services", href: "#services" },
+  { label: "Experience", href: "#experience" },
+  { label: "Stack", href: "#capabilities" },
+  { label: "Contact", href: "#contact" },
+];
 
 export default function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -12,10 +19,9 @@ export default function Navbar() {
 
   useEffect(() => {
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 40);
-
-      const sections = ["hero", "works", "experience", "capabilities", "about", "contact"];
-      const scrollPos = window.scrollY + 200;
+      setIsScrolled(window.scrollY > 24);
+      const sections = ["hero", "works", "services", "experience", "capabilities", "contact"];
+      const scrollPos = window.scrollY + 180;
 
       for (const sectionId of sections) {
         const el = document.getElementById(sectionId);
@@ -34,16 +40,7 @@ export default function Navbar() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  const navLinks = [
-    { label: "INDEX", href: "#hero" },
-    { label: "WORKS", href: "#works" },
-    { label: "EXPERIENCE", href: "#experience" },
-    { label: "CAPABILITIES", href: "#capabilities" },
-    { label: "ABOUT", href: "#about" },
-    { label: "CONTACT", href: "#contact" },
-  ];
-
-  const scrollTo = (href: string) => {
+  const handleNavClick = (href: string) => {
     setMobileMenuOpen(false);
     const target = document.querySelector(href);
     if (target) {
@@ -53,72 +50,56 @@ export default function Navbar() {
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-40 transition-all duration-500 ${
+      className={`fixed top-0 left-0 right-0 z-40 transition-all duration-300 ${
         isScrolled
-          ? "bg-[#07080c]/85 py-3.5 backdrop-blur-xl border-b border-white/[0.08] shadow-[0_4px_30px_rgba(0,0,0,0.5)]"
-          : "bg-transparent py-6 border-b border-transparent"
+          ? "bg-[#F9F8F4]/92 backdrop-blur-md border-b border-[#1C1C1A]/10 py-3.5"
+          : "bg-[#F9F8F4]/70 backdrop-blur-sm border-b border-transparent py-5"
       }`}
     >
-      <div className="mx-auto flex max-w-7xl items-center justify-between px-6 lg:px-12">
-        {/* Brand Monogram & Name */}
+      <div className="mx-auto flex max-w-6xl items-center justify-between px-6 lg:px-10">
+        {/* Identity Wordmark */}
         <a
           href="#hero"
           onClick={(e) => {
             e.preventDefault();
-            scrollTo("#hero");
+            handleNavClick("#hero");
           }}
-          className="group flex items-center gap-3.5 focus:outline-none"
+          className="group flex items-center gap-3 focus-visible:outline-2 focus-visible:outline-[#2B4C7E]"
         >
-          <div className="relative flex h-10 w-10 items-center justify-center rounded-lg border border-white/15 bg-white/[0.03] transition-all duration-300 group-hover:border-[#994ff5]/60 group-hover:bg-[#994ff5]/10">
-            <span className="font-editorial text-lg font-bold tracking-tight text-white transition-transform duration-300 group-hover:scale-105">
-              {siteConfig.monogram}
-            </span>
-            <div className="absolute -inset-px rounded-lg bg-gradient-to-r from-[#994ff5]/0 via-[#994ff5]/20 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
-          </div>
-          <div className="flex flex-col">
-            <span className="font-editorial text-sm font-semibold tracking-wider text-white">
-              {siteConfig.name}
-            </span>
-            <span className="font-technical text-[10px] uppercase tracking-widest text-[#8a8f9f]">
-              SOFTWARE ENGINEER
-            </span>
-          </div>
+          <span className="font-technical text-xs font-semibold tracking-[0.14em] uppercase text-[#1C1C1A] transition-colors group-hover:text-[#2B4C7E]">
+            {siteConfig.shortName}
+          </span>
+          <span className="hidden sm:inline-block h-3 w-px bg-[#1C1C1A]/20" aria-hidden="true" />
+          <span className="hidden sm:inline-block font-technical text-[11px] text-[#6B6860]">
+            Chattogram
+          </span>
         </a>
 
-        {/* Center: Status Badge (Available for work) */}
-        <div className="hidden lg:flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.03] px-3.5 py-1.5 backdrop-blur-md">
-          <span className="relative flex h-2 w-2">
-            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
-            <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500 shadow-[0_0_10px_#10b981]" />
-          </span>
-          <span className="font-technical text-[11px] font-medium tracking-widest text-white/90">
-            {siteConfig.status}
-          </span>
-        </div>
-
-        {/* Desktop Navigation Links */}
-        <nav className="hidden md:flex items-center gap-7">
-          <ul className="flex items-center gap-6">
+        {/* Primary Desktop Navigation */}
+        <nav aria-label="Primary" className="hidden md:flex items-center gap-8">
+          <ul className="flex items-center gap-7">
             {navLinks.map((link) => {
-              const isActive = activeSection === link.href.replace("#", "");
+              const id = link.href.replace("#", "");
+              const isActive = activeSection === id;
               return (
                 <li key={link.label}>
                   <a
                     href={link.href}
                     onClick={(e) => {
                       e.preventDefault();
-                      scrollTo(link.href);
+                      handleNavClick(link.href);
                     }}
-                    className={`group relative font-technical text-xs tracking-[0.18em] uppercase transition-colors duration-300 ${
-                      isActive ? "text-white font-semibold" : "text-[#8a8f9f] hover:text-white"
+                    className={`relative py-1 text-xs tracking-wide transition-colors duration-200 ${
+                      isActive
+                        ? "text-[#1C1C1A] font-medium"
+                        : "text-[#6B6860] hover:text-[#1C1C1A]"
                     }`}
                   >
                     {link.label}
                     {isActive && (
-                      <motion.div
-                        layoutId="nav-underline"
-                        className="absolute -bottom-1 left-0 right-0 h-[1.5px] bg-gradient-to-r from-[#994ff5] to-[#06b6d4]"
-                        transition={{ type: "spring", stiffness: 380, damping: 30 }}
+                      <span
+                        aria-hidden="true"
+                        className="absolute bottom-0 left-0 right-0 h-px bg-[#2B4C7E]"
                       />
                     )}
                   </a>
@@ -127,89 +108,66 @@ export default function Navbar() {
             })}
           </ul>
 
-          {/* Direct CTA: Resume */}
           <a
             href={siteConfig.resumeUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="group relative inline-flex items-center gap-2 overflow-hidden rounded-full border border-white/15 bg-white/[0.04] px-4 py-2 text-xs font-medium tracking-wider text-white transition-all duration-300 hover:border-white/30 hover:bg-white/[0.08] hover:shadow-[0_0_20px_rgba(153,79,245,0.25)]"
+            className="inline-flex items-center gap-1.5 border-b border-[#2B4C7E] pb-0.5 font-technical text-xs font-medium text-[#2B4C7E] transition-colors hover:border-[#1C1C1A] hover:text-[#1C1C1A]"
           >
-            <span className="font-technical uppercase tracking-wider text-[11px]">RESUME</span>
-            <FileDown className="h-3.5 w-3.5 transition-transform duration-300 group-hover:-translate-y-0.5" />
+            <span>Resume</span>
+            <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
           </a>
         </nav>
 
-        {/* Mobile Hamburger Toggle */}
-        <div className="flex items-center gap-3 md:hidden">
-          <button
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="flex h-10 w-10 items-center justify-center rounded-lg border border-white/10 bg-white/[0.04] text-white focus:outline-none"
-            aria-label="Toggle menu"
-          >
-            {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-          </button>
-        </div>
+        {/* Mobile Menu Toggle */}
+        <button
+          type="button"
+          onClick={() => setMobileMenuOpen((prev) => !prev)}
+          className="md:hidden inline-flex h-10 w-10 items-center justify-center rounded-md border border-[#1C1C1A]/15 text-[#1C1C1A] hover:bg-[#F2F0E8]"
+          aria-label={mobileMenuOpen ? "Close navigation menu" : "Open navigation menu"}
+          aria-expanded={mobileMenuOpen}
+        >
+          {mobileMenuOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
+        </button>
       </div>
 
-      {/* Mobile Menu Overlay */}
-      <AnimatePresence>
-        {mobileMenuOpen && (
-          <motion.div
-            initial={{ opacity: 0, y: -20 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -20 }}
-            transition={{ duration: 0.25, ease: "easeInOut" }}
-            className="md:hidden border-b border-white/10 bg-[#07080c]/98 px-6 py-8 backdrop-blur-2xl"
-          >
-            {/* Status in Mobile */}
-            <div className="mb-6 flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.03] px-3.5 py-1.5 w-fit">
-              <span className="relative flex h-2 w-2">
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
-                <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
-              </span>
-              <span className="font-technical text-[10px] font-medium tracking-widest text-white/90">
-                {siteConfig.status}
-              </span>
+      {/* Mobile Dropdown */}
+      {mobileMenuOpen && (
+        <div className="md:hidden border-b border-[#1C1C1A]/12 bg-[#F9F8F4] px-6 py-6">
+          <nav aria-label="Mobile" className="flex flex-col space-y-4">
+            {navLinks.map((link) => (
+              <a
+                key={link.label}
+                href={link.href}
+                onClick={(e) => {
+                  e.preventDefault();
+                  handleNavClick(link.href);
+                }}
+                className="border-b border-[#1C1C1A]/8 pb-2.5 text-sm text-[#1C1C1A] hover:text-[#2B4C7E]"
+              >
+                {link.label}
+              </a>
+            ))}
+            <div className="pt-2 flex flex-wrap gap-3">
+              <a
+                href={siteConfig.resumeUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 rounded-md bg-[#1C1C1A] px-4 py-2.5 text-xs font-medium text-[#F9F8F4]"
+              >
+                <span>Download Resume</span>
+                <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+              </a>
+              <a
+                href={`mailto:${siteConfig.email}`}
+                className="inline-flex items-center gap-1.5 rounded-md border border-[#1C1C1A]/20 px-4 py-2.5 text-xs font-medium text-[#1C1C1A]"
+              >
+                <span>Email Me</span>
+              </a>
             </div>
-
-            <nav className="flex flex-col gap-4">
-              {navLinks.map((link) => (
-                <a
-                  key={link.label}
-                  href={link.href}
-                  onClick={(e) => {
-                    e.preventDefault();
-                    scrollTo(link.href);
-                  }}
-                  className="font-technical text-sm tracking-widest uppercase text-white/80 hover:text-white py-2 border-b border-white/5"
-                >
-                  {link.label}
-                </a>
-              ))}
-              <div className="mt-4 flex flex-col gap-3">
-                <a
-                  href={siteConfig.resumeUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center justify-center gap-2 rounded-lg border border-white/20 bg-white/[0.06] py-3 text-xs font-medium uppercase tracking-widest text-white"
-                >
-                  <FileDown className="h-4 w-4" />
-                  DOWNLOAD RESUME
-                </a>
-                <a
-                  href={siteConfig.upworkUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center justify-center gap-2 rounded-lg border border-[#994ff5]/40 bg-[#994ff5]/20 py-3 text-xs font-medium uppercase tracking-widest text-white"
-                >
-                  <span>HIRE ON UPWORK</span>
-                  <ArrowUpRight className="h-4 w-4" />
-                </a>
-              </div>
-            </nav>
-          </motion.div>
-        )}
-      </AnimatePresence>
+          </nav>
+        </div>
+      )}
     </header>
   );
 }

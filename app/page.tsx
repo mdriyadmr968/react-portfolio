@@ -1,34 +1,30 @@
 import React from "react";
-import AmbientGlow from "@/components/AmbientGlow";
 import Hero from "@/components/Hero";
 import ProjectsSection from "@/components/ProjectsSection";
+import ServicesSection from "@/components/ServicesSection";
 import ExperienceSection from "@/components/ExperienceSection";
 import SkillsSection from "@/components/SkillsSection";
-import AboutSection from "@/components/AboutSection";
 import ContactSection from "@/components/ContactSection";
 
 export default function Home() {
   return (
-    <div className="relative min-h-screen bg-[#07080c] overflow-x-hidden">
-      {/* Background Ambient Color Blooms */}
-      <AmbientGlow />
-
-      {/* Hero Section */}
+    <div className="relative min-h-screen bg-[#F9F8F4] text-[#1C1C1A]">
+      {/* 00 — Hero & Proof Strip */}
       <Hero />
 
-      {/* Selected Works / Holographic Project Cards */}
+      {/* 01 — Selected Works / Outcome-First Case Studies */}
       <ProjectsSection />
 
-      {/* Chronology / Experience & Education Timeline */}
+      {/* 02 — How I Can Help / Services & Engagement (Clients + Founders) */}
+      <ServicesSection />
+
+      {/* 03 — Experience, Education & Research */}
       <ExperienceSection />
 
-      {/* Matrix / Technical Capabilities */}
+      {/* 04 — Technical Stack & Capabilities */}
       <SkillsSection />
 
-      {/* Profile & Persona / About Narrative */}
-      <AboutSection />
-
-      {/* Direct Collaboration / Contact Action */}
+      {/* 05 — Direct Contact & Collaboration */}
       <ContactSection />
     </div>
   );
