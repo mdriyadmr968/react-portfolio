@@ -3,6 +3,8 @@ import { Newsreader, Geist, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import { buildJsonLd, getSiteUrl } from "@/lib/seo";
+import { siteConfig } from "@/lib/data";
 
 const newsreader = Newsreader({
   variable: "--font-newsreader",
@@ -25,11 +27,19 @@ const jetbrainsMono = JetBrains_Mono({
   display: "swap",
 });
 
+const siteUrl = getSiteUrl();
+
 export const metadata: Metadata = {
-  title:
-    "Mohammad Syied Bin Salim — Full-Stack Software Engineer | Multi-Tenant SaaS, ERP & AI",
+  metadataBase: new URL(siteUrl),
+  title: {
+    default: `${siteConfig.name} — ${siteConfig.role} | Multi-Tenant SaaS, ERP & AI`,
+    template: `%s | ${siteConfig.shortName}`,
+  },
   description:
     "Portfolio of Mohammad Syied Bin Salim — Full-Stack Software Engineer with 3+ years building multi-tenant SaaS ERP platforms, EdTech systems, and AI-enabled web & mobile applications.",
+  alternates: {
+    canonical: "/",
+  },
   keywords: [
     "Mohammad Syied Bin Salim",
     "Syied Bin Salim",
@@ -48,13 +58,36 @@ export const metadata: Metadata = {
     "Node.js",
     "Chattogram Bangladesh",
   ],
-  authors: [{ name: "Mohammad Syied Bin Salim" }],
+  authors: [{ name: siteConfig.name, url: siteUrl }],
+  creator: siteConfig.name,
+  publisher: siteConfig.name,
+  category: "technology",
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-video-preview": -1,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+    },
+  },
   openGraph: {
-    title:
-      "Mohammad Syied Bin Salim — Full-Stack Software Engineer | Multi-Tenant SaaS & AI",
+    title: `${siteConfig.name} — ${siteConfig.role} | Multi-Tenant SaaS & AI`,
     description:
       "Engineering multi-tenant SaaS ERP platforms, EdTech systems, and applied AI applications with React, Next.js, TypeScript, and PostgreSQL.",
+    url: siteUrl,
+    siteName: `${siteConfig.name} — Portfolio`,
+    locale: "en_US",
     type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `${siteConfig.name} — ${siteConfig.role}`,
+    description:
+      "Full-Stack Software Engineer building multi-tenant SaaS ERPs, EdTech platforms, and applied AI products.",
+    creator: "@RIYAD06342231",
   },
 };
 
@@ -68,12 +101,22 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const jsonLd = buildJsonLd();
+
   return (
     <html
       lang="en"
       className={`${newsreader.variable} ${geistSans.variable} ${jetbrainsMono.variable} scroll-smooth`}
     >
       <body className="bg-[#F9F8F4] text-[#1C1C1A] font-sans antialiased selection:bg-[#2B4C7E]/15 selection:text-[#1C1C1A] relative min-h-screen overflow-x-hidden">
+        {/* Structured Data (JSON-LD) for Search Engines */}
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
+          }}
+        />
+
         {/* Skip to Main Content for Keyboard & Screen Reader Users */}
         <a
           href="#main-content"
